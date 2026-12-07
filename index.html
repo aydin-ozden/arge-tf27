@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEKNOFEST 2027 Takip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="title-row">
+      <a class="brand" href="#/" aria-label="Ana Sayfa"><span class="logo">T27</span><span class="brand-t">TEKNOFEST 2027<small>Hazırlık Merkezi · İDA · İHA · İKA · Uydu</small></span></a>
+      <nav class="nav" aria-label="Modüller">
+        <a class="nav-btn" href="#/" data-route="home">🏠 Ana Sayfa</a>
+        <a class="nav-btn" href="#/takvim" data-route="takvim">📅 Sprint Takvimi</a>
+        <a class="nav-btn" href="#/butce" data-route="butce">💰 Bütçe & BOM</a>
+        <a class="nav-btn" href="#/ekip" data-route="ekip">👥 Ekip & Yetkinlik</a>
+      </nav>
+      <div class="actions">
+        <button class="btn" id="btnExport" title="Tüm veriyi JSON dosyası olarak indir">⬇ Dışa Aktar <span class="muted" style="font-size:11px">JSON</span></button>
+        <button class="btn" id="btnImport" title="JSON dosyasından veri yükle">⬆ İçe Aktar <span class="muted" style="font-size:11px">JSON</span></button>
+        <button class="btn" id="btnTheme" title="Açık / koyu tema" aria-label="Tema değiştir" style="width:34px;padding:0">🌓</button>
+        <input type="file" id="fileIn" accept="application/json,.json" hidden>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<!-- ================= ANA SAYFA ================= -->
+<section class="view" data-view="home" id="vHome"></section>
+
+<!-- ================= MODÜL 1: SPRINT TAKVİMİ ================= -->
+<section class="view" data-view="takvim" hidden>
+  <div class="page-h">
+    <div><span class="eyebrow"><i></i>📅 Modül 01 · Takvim</span><h2>Yarışma Hazırlık & Sprint Takvimi</h2><p>8 Aralık 2026'dan finallere 43 haftalık sprint planı. Tikler ve haftalık notlar otomatik kaydedilir.</p></div>
+    <div class="actions"><button class="btn" id="btnNow">📍 Bu Hafta</button></div>
+  </div>
+  <div class="card cal-head">
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+    <div class="progress-row">
+      <div class="bar" aria-label="Genel ilerleme"><i id="mainBar"></i></div>
+      <div class="pct" id="mainPct">%0</div>
+    </div>
+  </div>
+  <section class="grid" id="stats" style="margin-top:10px"></section>
+
+  <section class="two">
+    <div class="card panel">
+      <h2>⏳ Yaklaşan Kilometre Taşları <span class="muted" style="font-weight:400;font-size:12px" id="todayLbl"></span></h2>
+      <ul class="up-list" id="upcoming"></ul>
+    </div>
+    <div class="card panel">
+      <h2>🔁 Haftalık Ritim & Mentorluk Modeli</h2>
+      <ul class="rhythm">
+        <li><b>Salı 18:00 – Genel Senkron (30 dk):</b> kaptanlar + yönetim; geçen haftanın çıktısı, engeller, bu haftanın çıktısı. Notlar kartın altına yazılır.</li>
+        <li><b>Perşembe – Takım İçi Teknik Oturum:</b> alt sistem liderleri (Mekanik, Elektronik/Aviyonik, Yazılım/Otonomi, Rapor & Sponsorluk).</li>
+        <li><b>Cumartesi – Atölye & Mentorluk:</b> kıdemli + yeni üye eşli üretim; takvimdeki "Mentorluk oturumu" başlıkları burada işlenir.</li>
+        <li><b>Mentor+Çırak görevleri:</b> işi yeni üye yapar, kıdemli gözden geçirir (kod incelemesi / çizim kontrolü / rapor okuması).</li>
+        <li><b>Sınav haftaları:</b> toplantı yok; yalnızca 5 dk'lık yazılı durum mesajı.</li>
+        <li class="muted"><b>Bölüm → rol eğilimi:</b> Makine→Mekanik · EEM→Elektronik/Aviyonik · Bilgisayar→Yazılım/Otonomi · Mekatronik→Otonomi & entegrasyon · Endüstri→Planlama, BOM, tedarik · YBS→Rapor, sponsorluk, dokümantasyon.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card strip-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <b style="font-size:13px">🗓️ Sezon Şeridi (tıklayınca haftaya gider)</b>
+      <div class="legend" style="margin-top:0">
+        <span><i class="sw" style="border-color:var(--crit);background:color-mix(in srgb,var(--crit) 55%,var(--surface))"></i>Kritik teslim</span>
+        <span><i class="sw" style="border-color:var(--rev);background:var(--rev-bg)"></i>İç denetim & revizyon</span>
+        <span><i class="sw" style="border-color:var(--exam);border-style:dashed;background:transparent"></i>Sınav – pasif</span>
+        <span><i class="sw" style="border-color:var(--light);background:var(--surface2)"></i>Bayram / bütünleme – hafif</span>
+        <span><i class="sw" style="border-color:var(--accent);background:transparent"></i>Bu hafta</span>
+      </div>
+    </div>
+    <div class="strip-wrap"><div class="strip" id="strip"></div></div>
+  </section>
+
+  <details class="card settings" id="settings">
+    <summary>📅 Tarihleri Düzenle — Kilometre taşları (tahmini/kesin) ve sınav dönemleri</summary>
+    <div class="set-body">
+      <p class="muted" style="margin:0 0 8px">Tüm yarışma tarihleri 2026 şartnamelerinden bir yıl ileri kaydırılarak <b>tahmini</b> girilmiştir. 2027 şartnameleri yayımlandıkça tarihi değiştirip "Kesin" kutusunu işaretleyin; haftalara yerleşim, kritik hafta renkleri ve görev metinlerindeki tarihler otomatik güncellenir. Değişiklikler JSON yedeğine de dahildir.</p>
+      <p class="muted" style="margin:0 0 8px">Rapor adları: <b>İDA</b> TYR → KTR → Video · <b>İKA</b> TYF → KTR → Video · <b>İHA</b> Proje Sunum Raporu → Görev Videosu · <b>Model Uydu</b> POR → PDR → CDR → QR → FRR → PFR</p>
+      <h3>Kilometre Taşları</h3>
+      <table class="ed" id="msTable"></table>
+      <h3>Akademik Dönemler (Düzce Üniversitesi 2026–2027)</h3>
+      <table class="ed" id="perTable"></table>
+      <div class="actions" style="margin-top:12px"><button class="btn" id="btnResetDates">↺ Tarihleri varsayılana döndür</button></div>
+    </div>
+  </details>
+
+  <div class="toolbar">
+    <h2 id="weeksTitle">Haftalık Sprintler</h2>
+    <label class="toggle"><input type="checkbox" id="onlyOpen"> Yalnızca tamamlanmamış görevler</label>
+    <button class="btn" id="btnExpand">Tümünü Aç</button>
+    <button class="btn" id="btnCollapse">Tümünü Kapat</button>
+  </div>
+  <section class="weeks" id="weeks"></section>
+</section>
+
+<!-- ================= MODÜL 2: BÜTÇE & BOM ================= -->
+<section class="view" data-view="butce" hidden>
+  <div class="page-h">
+    <div><span class="eyebrow"><i></i>💰 Modül 02 · Bütçe</span><h2>Bütçe, Malzeme Seçimi (BOM) & Hata Payı Analizi</h2><p>Parça bazında net maliyet, parçaya özel hata/fire payı, yedek önerisi ve gerekçesi. Hücrelere tıklayıp doğrudan düzenleyin; toplamlar anında yeniden hesaplanır.</p></div>
+    <div class="actions"><button class="btn primary" id="btnAddPart">＋ Parça Ekle</button></div>
+  </div>
+  <nav class="tabs" id="bomTabs" role="tablist"></nav>
+  <section class="kpis" id="bomKpis"></section>
+  <section class="two">
+    <div class="card panel"><h2>📊 Kategori Kırılımı <span class="muted" style="font-weight:400;font-size:12px">güvenli maliyet payı</span></h2><div id="bomCats"></div></div>
+    <div class="card panel">
+      <h2>⚙️ Hesap Ayarları & 4 Takım Toplamı</h2>
+      <div class="setrow"><label for="filPrice">🧵 Filament fiyatı (PLA/PETG, ₺/kg)</label><input type="number" id="filPrice" min="1" step="50"></div>
+      <ul class="ct-list" id="bomAll"></ul>
+      <div class="actions" style="margin-top:10px"><button class="btn" id="btnBomReset">↺ Bu takımın listesini varsayılana döndür</button></div>
+    </div>
+  </section>
+  <div class="card panel bom-panel">
+    <h2>🛒 Hazır Satın Alınacak Bileşenler <span class="muted" id="rCount"></span></h2>
+    <div class="tbl-wrap"><table class="bom r" id="bomReady"></table></div>
+  </div>
+  <div class="card panel bom-panel">
+    <h2>🖨️ 3D Baskı Üretilebilir Parçalar <span class="muted">topluluk yazıcısında basılır · maliyet = adet × gram × filament fiyatı</span></h2>
+    <div class="tbl-wrap"><table class="bom p" id="bomPrint"></table></div>
+  </div>
+  <details class="card settings">
+    <summary>📘 Hata Payı Rehberi — hangi parçaya ne kadar pay, neden?</summary>
+    <ul class="guide">
+      <li><b>ESC / motor sürücü: %25–30, +1–2 yedek</b> — test tezgâhında ters akım, kısa devre ve aşırı ısınmayla yanma en sık görülen arızadır.</li>
+      <li><b>Fırçasız / DC motor: %20–25, +1 yedek</b> — crash sonrası rulman/şaft hasarı, yük altında sargı yanması.</li>
+      <li><b>Pervane: %50, +1 takım</b> — ilk uçuşlarda ve inişlerde ilk kırılan parça.</li>
+      <li><b>Gövde / kanat / iskelet: %30</b> — laminasyon hatası, kalıptan çıkarma ve saha testinde çarpma/kırım.</li>
+      <li><b>Batarya: %15–20, +1 yedek</b> — şişme, derin deşarj; saha günü yedek batarya şarttır.</li>
+      <li><b>Sensör / işlem birimi: %10–15</b> — düşük arıza riski; pay çoğunlukla kur farkı ve montaj darbesi içindir.</li>
+      <li><b>PCB (ilk sipariş): %50</b> — ilk revizyonda tasarım hatası çıkma olasılığı yüksektir.</li>
+      <li><b>Kablo, konnektör, sarf: %35</b> — hatalı lehim, kayıp ve sürekli revizyon.</li>
+      <li><b>3D baskı parçaları: %30–50</b> — warping, katman ayrılması ve tolerans denemeleri; küçük kırılgan parçalarda yedek baskı önerilir.</li>
+      <li class="muted">Fiyatlar Aralık 2026 için tahmini TL değerleridir; tedarikçi teklifleri geldikçe güncelleyin. Hata payı rezervi, önerilen yedeklerin alımı için ayrılır.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ================= MODÜL 3: EKİP & YETKİNLİK ================= -->
+<section class="view" data-view="ekip" hidden>
+  <div class="page-h">
+    <div><span class="eyebrow"><i></i>👥 Modül 03 · Ekip</span><h2>Ekip Kadrosu & Yetkinlik Matrisi</h2><p>Her yarışma takımının kadrosu, sınıf/bölüm bilgisi ve alan bazlı yetkinlik seviyeleri. Özet çubuğu takımdaki yazılım, mekanik, elektronik ve raporlama dağılımını gösterir.</p></div>
+    <div class="actions"><button class="btn primary" data-madd>＋ Yeni Üye Ekle</button></div>
+  </div>
+  <nav class="tabs" id="teamTabs" role="tablist"></nav>
+  <section class="card panel" id="teamSummary" style="margin-top:10px"></section>
+  <section class="members" id="members"></section>
+</section>
+</main>
+<footer>Takvim tikleri, notlar, BOM listeleri ve ekip kadrosu yalnızca bu tarayıcıda (localStorage) saklanır. Ekip arkadaşlarınızla paylaşmak için "Dışa Aktar" ile JSON indirip gönderin; karşı taraf "İçe Aktar" ile birleştirebilir.</footer>
+
+<dialog id="partDlg" class="wide">
+  <form id="partForm">
+    <h3>Yeni Parça Ekle <span class="muted" id="partComp" style="font-weight:400;font-size:14px"></span></h3>
+    <div class="fgrid">
+      <div class="fld full"><span class="lb">Parça tipi</span>
+        <div class="seg">
+          <label><input type="radio" name="ptype" value="r" checked> 🛒 Hazır satın alınacak</label>
+          <label><input type="radio" name="ptype" value="p"> 🖨️ 3D baskı üretilebilir</label>
+        </div>
+      </div>
+      <div class="fld full"><label for="pname">Parça adı</label><input id="pname" name="pname" required placeholder="Örn: ESC 40A, sensör tutucu…"></div>
+      <div class="fld" data-only="r"><label for="pcat">Kategori</label><select id="pcat" name="pcat"></select></div>
+      <div class="fld"><label for="pqty">Adet</label><input id="pqty" name="pqty" type="number" min="1" step="1" value="1" required></div>
+      <div class="fld" data-only="r"><label for="pprice">Birim fiyat (₺)</label><input id="pprice" name="pprice" type="number" min="0" step="10" value="0"></div>
+      <div class="fld" data-only="p" hidden><label for="pg">Filament (gram / adet)</label><input id="pg" name="pg" type="number" min="1" step="1" value="50"></div>
+      <div class="fld"><label for="perr">Hata / fire payı (%)</label><input id="perr" name="perr" type="number" min="0" max="300" step="5" value="15"></div>
+      <div class="fld"><label for="pspare">Yedek adet önerisi</label><input id="pspare" name="pspare" type="number" min="0" step="1" value="0"></div>
+      <div class="fld full"><label for="pwhy">Hata payı sebebi</label><textarea id="pwhy" name="pwhy" rows="2" placeholder="Örn: Test sırasında kısa devre ile yanma riski"></textarea></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" data-close>Vazgeç</button>
+      <button type="submit" class="btn primary">Listeye Ekle</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="memDlg" class="wide">
+  <form id="memForm">
+    <h3 id="memTitle">Yeni Üye Ekle</h3>
+    <input type="hidden" name="mid">
+    <div class="fgrid">
+      <div class="fld full"><label for="mname">Ad Soyad</label><input id="mname" name="mname" required placeholder="Örn: Aydın Özden"></div>
+      <div class="fld"><label for="mcls">Sınıf</label><select id="mcls" name="mcls"></select></div>
+      <div class="fld"><label for="mdept">Bölüm</label><input id="mdept" name="mdept" list="deptList" required placeholder="Örn: Bilgisayar Mühendisliği"></div>
+      <div class="fld full"><label for="mrole">Takımdaki rol (isteğe bağlı)</label><input id="mrole" name="mrole" placeholder="Örn: Otonomi/Yazılım Lideri"></div>
+      <div class="fld full"><span class="lb">Uzmanlık alanı ve yetkinlik seviyesi</span><div class="hint" style="margin:0 0 6px">Her alan için seviye seçin; birden fazla alan girilebilir.</div></div>
+      <div class="fld"><label for="sk_y">💻 Yazılım</label><select id="sk_y" name="sk_y"></select></div>
+      <div class="fld"><label for="sk_m">⚙️ Mekanik/CAD</label><select id="sk_m" name="sk_m"></select></div>
+      <div class="fld"><label for="sk_e">🔌 Elektronik</label><select id="sk_e" name="sk_e"></select></div>
+      <div class="fld"><label for="sk_r">📝 Raporlama</label><select id="sk_r" name="sk_r"></select></div>
+      <div class="fld full"><label for="mnote">📝 Not (isteğe bağlı)</label><textarea id="mnote" name="mnote" rows="3" placeholder="Örn: ROS2 eğitimine katılacak · Perşembe toplantılarına gelemiyor"></textarea></div>
+      <div class="preview" id="memPreview"></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" data-close>Vazgeç</button>
+      <button type="submit" class="btn primary" id="memSubmit">Kaydet</button>
+    </div>
+  </form>
+</dialog>
+<datalist id="deptList">
+  <option value="Bilgisayar Mühendisliği"><option value="Makine Mühendisliği"><option value="Elektrik-Elektronik Mühendisliği">
+  <option value="Mekatronik Mühendisliği"><option value="Endüstri Mühendisliği"><option value="Yönetim Bilişim Sistemleri">
+  <option value="Biyomedikal Mühendisliği"><option value="İnşaat Mühendisliği"><option value="Fizik">
+</datalist>
+
+<dialog id="impDlg">
+  <h3>JSON İçe Aktar</h3>
+  <p id="impInfo" class="muted" style="margin:0"></p>
+  <p style="margin:8px 0 0;font-size:13px"><b>Birleştir:</b> iki taraftaki tikler birleşir, notlar eklenir, tarih ayarları içe aktarılandan alınır; BOM kalemleri ve ekip üyeleri kimliğe göre birleşir (aynı kayıt dosyadakiyle güncellenir, yeniler eklenir).<br><b>Üzerine Yaz:</b> bu tarayıcıdaki tüm veri, dosyadakiyle değiştirilir.</p>
+  <div class="actions">
+    <button class="btn" id="impCancel">Vazgeç</button>
+    <button class="btn" id="impReplace">Üzerine Yaz</button>
+    <button class="btn primary" id="impMerge">Birleştir</button>
+  </div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
